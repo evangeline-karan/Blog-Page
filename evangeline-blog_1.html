@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Evangeline — Letters to the Dreamers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Caveat:wght@500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink: #2e2412;
+    --midnight: #221d31;
+    --midnight-2: #2c2540;
+    --paper: #fbf3dd;
+    --paper-2: #f5e6ae;
+    --rose: #d99a3d;
+    --gold: #e3b23c;
+    --lavender: #7c9b6a;
+    --lavender-deep: #5c6f3f;
+    --line: rgba(180,138,46,0.35);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+  ::selection{ background: var(--rose); color: var(--paper); }
+
+  h1,h2,h3{ font-family:'Fraunces', serif; font-weight:500; letter-spacing:-0.01em; }
+
+  a{ color: inherit; }
+
+  /* ---------- NAV ---------- */
+  nav{
+    position: fixed; top:0; left:0; right:0; z-index: 50;
+    display:flex; align-items:center; justify-content:space-between;
+    padding: 22px 6vw;
+    font-family:'Inter', sans-serif; font-size: 13px; letter-spacing: 0.08em;
+    text-transform: uppercase;
+    mix-blend-mode: difference;
+    color: #f6efe3;
+  }
+  nav .brand{ font-family:'Caveat', cursive; font-size: 24px; text-transform:none; letter-spacing:0; }
+  nav ul{ list-style:none; display:flex; gap: 34px; }
+  nav a{ text-decoration:none; opacity:0.85; transition: opacity .25s ease; }
+  nav a:hover{ opacity:1; }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position: relative;
+    min-height: 100vh;
+    background: radial-gradient(ellipse at 30% 15%, var(--midnight-2), var(--midnight) 55%, var(--ink) 100%);
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center; color: var(--paper);
+    overflow:hidden;
+    padding: 0 6vw;
+  }
+  .stars{ position:absolute; inset:0; }
+  .star{
+    position:absolute; background: #f6efe3; border-radius:50%;
+    animation: twinkle 4s ease-in-out infinite;
+  }
+  @keyframes twinkle{
+    0%,100%{ opacity:0.15; transform:scale(0.8); }
+    50%{ opacity:1; transform:scale(1.2); }
+  }
+  .moon{
+    position:absolute; top: 12%; right: 12%;
+    width: 90px; height:90px; border-radius:50%;
+    background: radial-gradient(circle at 38% 35%, #fdf7e8, #e9dcb9 55%, #cbb98b 100%);
+    box-shadow: 0 0 60px rgba(233,220,185,0.35), 0 0 120px rgba(233,220,185,0.15);
+  }
+  .hero-eyebrow{
+    font-family:'Inter', sans-serif; font-size:12px; letter-spacing:0.25em; text-transform:uppercase;
+    color: var(--rose); margin-bottom: 22px; z-index:2;
+  }
+  .hero h1{
+    font-size: clamp(2.6rem, 7vw, 5.4rem);
+    z-index:2; max-width: 16ch;
+    font-style: italic; font-weight: 400;
+  }
+  .hero p.sub{
+    z-index:2; margin-top: 22px; max-width: 46ch;
+    color: #d8cee6; font-size: 1.15rem;
+  }
+  .scroll-cue{
+    z-index:2; margin-top: 60px; font-family:'Inter',sans-serif; font-size:11px;
+    letter-spacing:0.2em; text-transform:uppercase; color: var(--gold);
+    display:flex; flex-direction:column; align-items:center; gap:10px;
+  }
+  .scroll-cue::after{
+    content:''; width:1px; height:40px; background: linear-gradient(var(--gold), transparent);
+    animation: drop 2s ease-in-out infinite;
+  }
+  @keyframes drop{ 0%{opacity:0; transform:translateY(-6px);} 50%{opacity:1;} 100%{opacity:0; transform:translateY(12px);} }
+
+  /* ---------- SECTION SHELL ---------- */
+  section{ padding: 130px 6vw; position:relative; }
+  .section-head{ text-align:center; margin-bottom: 64px; }
+  .section-head .eyebrow{
+    font-family:'Inter', sans-serif; font-size:12px; letter-spacing:0.25em; text-transform:uppercase;
+    color: var(--rose); display:block; margin-bottom: 14px;
+  }
+  .section-head h2{ font-size: clamp(2rem, 4.2vw, 3.1rem); font-style:italic; font-weight:400; }
+  .divider{
+    width: 70px; height:1px; background: var(--gold); margin: 26px auto 0; opacity:0.6;
+    position: relative;
+  }
+  .divider::after{
+    content:'✿';
+    position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+    background: inherit;
+    color: var(--rose); font-size: 20px; padding: 0 12px;
+  }
+  .section-head .eyebrow ~ .divider::after,
+  .section-head h2 ~ .divider::after{ background: var(--paper); }
+  .blog .divider::after{ background: var(--paper-2); }
+
+  /* ---------- ABOUT ---------- */
+  .about{
+    background:
+      radial-gradient(circle at 88% 8%, rgba(227,178,60,0.35), transparent 45%),
+      radial-gradient(circle at 6% 92%, rgba(124,155,106,0.25), transparent 50%),
+      var(--paper);
+    position: relative;
+    overflow: hidden;
+  }
+  .sunflower-deco{
+    position:absolute; pointer-events:none; opacity:0.16; z-index:0;
+  }
+  .sunflower-deco.one{ width:340px; top:-60px; right:-70px; transform: rotate(12deg); }
+  .sunflower-deco.two{ width:220px; bottom:-40px; left:-50px; transform: rotate(-18deg); }
+  .about-grid{ position:relative; z-index:1; }
+  .about-grid{
+    max-width: 980px; margin:0 auto;
+    display:grid; grid-template-columns: 220px 1fr; gap: 60px; align-items:start;
+  }
+  .avatar{
+    width: 220px; height: 220px; border-radius: 50%;
+    background: linear-gradient(160deg, var(--rose), var(--lavender-deep));
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Fraunces', serif; font-style:italic; font-size: 3.4rem; color: var(--paper);
+    box-shadow: 0 20px 50px -18px rgba(180,138,46,0.55);
+    position: relative;
+  }
+  .avatar::before{
+    content:''; position:absolute; inset:-10px; border-radius:50%;
+    border: 1px dashed var(--gold); opacity:0.6;
+  }
+  .about-text h3{ font-size: 1.9rem; font-style: italic; margin-bottom: 6px; }
+  .about-text .role{
+    font-family:'Inter',sans-serif; font-size:12px; letter-spacing:0.15em; text-transform:uppercase;
+    color: var(--lavender-deep); margin-bottom: 22px; display:block;
+  }
+  .about-text p{ color:#3a3348; margin-bottom: 16px; font-size: 1.15rem; }
+  .postscript{
+    margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--line);
+    font-family:'Caveat', cursive; font-size: 1.6rem; color: var(--lavender-deep);
+  }
+
+  /* ---------- BLOG ---------- */
+  .blog{
+    background:
+      radial-gradient(circle at 10% 10%, rgba(227,178,60,0.4), transparent 42%),
+      radial-gradient(circle at 92% 88%, rgba(124,155,106,0.28), transparent 46%),
+      var(--paper-2);
+    position: relative; overflow: hidden;
+  }
+  .envelope-wrap{ max-width: 760px; margin: 0 auto; position: relative; z-index:1; }
+  .envelope{
+    border: 1px solid var(--line);
+    background: var(--paper);
+    box-shadow: 0 24px 60px -30px rgba(28,24,38,0.35);
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: box-shadow .35s ease;
+  }
+  .envelope:hover{ box-shadow: 0 30px 70px -28px rgba(28,24,38,0.45); }
+  .envelope-face{
+    padding: 46px 48px;
+    display:flex; align-items:center; justify-content:space-between; gap:24px;
+    flex-wrap: wrap;
+  }
+  .envelope-meta .date{
+    font-family:'Inter',sans-serif; font-size:11px; letter-spacing:0.18em; text-transform:uppercase;
+    color: var(--lavender-deep); display:block; margin-bottom: 10px;
+  }
+  .envelope-meta h3{ font-size: 2rem; font-style: italic; max-width: 14ch; }
+  .seal{
+    width: 64px; height:64px; border-radius:50%;
+    background: radial-gradient(circle at 35% 30%, var(--rose), #a9647c 70%);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Fraunces', serif; font-style:italic; color:#fbeef1; font-size:1.3rem;
+    box-shadow: 0 8px 18px -6px rgba(169,100,124,0.6);
+    flex-shrink:0;
+    transition: transform .4s ease;
+  }
+  .envelope.open .seal{ transform: rotate(-18deg) scale(0.9); opacity:0.5; }
+  .open-hint{
+    font-family:'Inter',sans-serif; font-size:11px; letter-spacing:0.14em; text-transform:uppercase;
+    color: var(--gold); text-align:center; padding: 0 48px 26px;
+  }
+  .envelope.open .open-hint{ display:none; }
+
+  .letter{
+    max-height: 0; overflow:hidden;
+    transition: max-height .6s ease;
+    border-top: 1px dashed var(--line);
+  }
+  .envelope.open .letter{ max-height: 6000px; }
+  .letter-inner{ padding: 44px 48px 54px; }
+  .letter-inner p{ margin-bottom: 20px; color:#2b2536; }
+  .letter-inner p:first-of-type::first-letter{
+    font-family:'Fraunces', serif; font-size: 3.6rem; float:left; line-height:0.8;
+    padding: 8px 10px 0 0; color: var(--rose); font-style:italic;
+  }
+  .letter-inner blockquote{
+    border-left: 2px solid var(--rose);
+    padding-left: 20px; margin: 26px 0;
+    font-style: italic; color: var(--lavender-deep);
+  }
+  .letter-inner blockquote p{ margin-bottom: 8px; color: var(--lavender-deep); }
+  .signature{
+    margin-top: 34px; font-family:'Caveat', cursive; font-size: 2.1rem; color: var(--rose);
+  }
+  .tags{ margin-top: 30px; display:flex; gap:10px; flex-wrap:wrap; }
+  .tag{
+    font-family:'Inter',sans-serif; font-size:11px; letter-spacing:0.1em; text-transform:uppercase;
+    padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; color: var(--lavender-deep);
+  }
+
+  .coming-note{
+    text-align:center; margin-top: 46px; font-family:'Inter',sans-serif; font-size:13px;
+    letter-spacing:0.06em; color: var(--lavender-deep); opacity:0.8;
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    background: var(--midnight); color: var(--paper);
+    text-align:center; padding: 70px 6vw 50px;
+  }
+  footer .brand{ font-family:'Caveat', cursive; font-size: 2.2rem; color: var(--gold); }
+  footer p{ margin-top: 14px; color: #cabfdb; font-size: 1rem; }
+  footer .fineprint{
+    margin-top: 40px; font-family:'Inter',sans-serif; font-size: 11px; letter-spacing:0.1em;
+    text-transform:uppercase; color: #7a6f92;
+  }
+
+  @media (max-width: 720px){
+    .about-grid{ grid-template-columns: 1fr; text-align:center; }
+    .avatar{ margin: 0 auto; }
+    nav ul{ gap: 18px; }
+    .envelope-face{ padding: 34px 26px; }
+    .letter-inner{ padding: 30px 26px 40px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="brand">Evangeline</span>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#blog">Blog</a></li>
+  </ul>
+</nav>
+
+<header class="hero">
+  <div class="stars" id="stars"></div>
+  <div class="moon"></div>
+  <span class="hero-eyebrow">Letters, kept under a wide sky</span>
+  <h1>for every dreamer<br>stuck in this fantasy of mine</h1>
+  <p class="sub">A small, quiet corner of the internet where I write about love — the kind that stays, the kind that finds you at your worst, and asks you to be chosen anyway.</p>
+  <div class="scroll-cue">Read on</div>
+</header>
+
+<section class="about" id="about">
+  <svg class="sunflower-deco one" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <g>
+      <g fill="#e3b23c">
+        <ellipse cx="100" cy="35" rx="20" ry="34"/>
+        <ellipse cx="100" cy="165" rx="20" ry="34"/>
+        <ellipse cx="35" cy="100" rx="34" ry="20"/>
+        <ellipse cx="165" cy="100" rx="34" ry="20"/>
+        <ellipse cx="55" cy="55" rx="20" ry="32" transform="rotate(45 55 55)"/>
+        <ellipse cx="145" cy="55" rx="20" ry="32" transform="rotate(-45 145 55)"/>
+        <ellipse cx="55" cy="145" rx="20" ry="32" transform="rotate(-45 55 145)"/>
+        <ellipse cx="145" cy="145" rx="20" ry="32" transform="rotate(45 145 145)"/>
+      </g>
+      <circle cx="100" cy="100" r="34" fill="#7a5230"/>
+    </g>
+  </svg>
+  <svg class="sunflower-deco two" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <g>
+      <g fill="#e3b23c">
+        <ellipse cx="100" cy="35" rx="20" ry="34"/>
+        <ellipse cx="100" cy="165" rx="20" ry="34"/>
+        <ellipse cx="35" cy="100" rx="34" ry="20"/>
+        <ellipse cx="165" cy="100" rx="34" ry="20"/>
+        <ellipse cx="55" cy="55" rx="20" ry="32" transform="rotate(45 55 55)"/>
+        <ellipse cx="145" cy="55" rx="20" ry="32" transform="rotate(-45 145 55)"/>
+        <ellipse cx="55" cy="145" rx="20" ry="32" transform="rotate(-45 55 145)"/>
+        <ellipse cx="145" cy="145" rx="20" ry="32" transform="rotate(45 145 145)"/>
+      </g>
+      <circle cx="100" cy="100" r="34" fill="#7a5230"/>
+    </g>
+  </svg>
+  <div class="section-head">
+    <span class="eyebrow">The Writer</span>
+    <h2>about me</h2>
+    <div class="divider"></div>
+  </div>
+  <div class="about-grid">
+  <div class="avatar"><img src="profile.jpg" style="width:100%;height:100%;object-fit:cover;border-radius:50%;"></div>
+    <div class="about-text">
+      <h3>Hi, I'm Evangeline.</h3>
+      <span class="role">writer · dreamer · daughter of the sky</span>
+      <p>I write letters more than I write blog posts — usually late, usually to no one in particular, and always to whoever needed to read them tonight. This space is where I put down the things I'm learning about love, faith, and the slow, stubborn work of becoming.</p>
+      <p>I'm not here to give you five steps to healing or a highlight reel. I'm here the way a friend is here — a little messy, a little too honest, still figuring it out in real time, right alongside you.</p>
+      <p>If you've read this far, consider yourself one of the dreamers. Welcome. Stay as long as you need.</p>
+      <div class="postscript">— pull up a chair, dear reader. I saved you a seat.</div>
+    </div>
+  </div>
+</section>
+
+<section class="blog" id="blog">
+  <div class="section-head">
+    <span class="eyebrow">The Blog</span>
+    <h2>letters to the dreamers</h2>
+    <div class="divider"></div>
+  </div>
+
+  <div class="envelope-wrap">
+    <article class="envelope" id="post-1">
+      <div class="envelope-face">
+        <div class="envelope-meta">
+          <span class="date">Entry No. 01 · First Letter</span>
+          <h3>You are love, my love</h3>
+        </div>
+        <div class="avatar"><img src="Blog1 profile pic.jpg" style="width:100%;height:100%;object-fit:cover;border-radius:50%;"></div>
+      </div>
+      <div class="open-hint">↓ click to open this letter ↓</div>
+
+      <div class="letter">
+        <div class="letter-inner">
+          <p><em>mi amor, mi amor —</em> looks like she's going to talk about the stupid emotion called love on her first blog... no, my love. I am gonna speak about love, but not that love-love — the different love that slowly consumes us, that allows us to show our vulnerable side but still expects to be chosen.</p>
+
+          <p>To be honest, dear readers, if you're questioning yourself — "did I experience this? no, I neve—" — careful before you alter those words, because the writer myself never experienced <em>that</em> kind of love, the one where the male species and female species start to feel tension in the middle of the chest. I am not talking about that love, and this blog is not a desperate cry to the universe to send me someone. This is just me, with the determination to make every reader realize: you are that LOVE.</p>
+
+          <p>But I have experienced love — like in every universe Peter and Gwen fell in love, but either one of them will die. The love I experienced is where the creator of the moon, stars, sky, and everything died for me, and loved me for the parts no one knows. That is the kind of love I am taking about.</p>
+
+          <p>Okay, you may think she's another Jesus-girly talking about Jesus. You may close this blog and go back to your doomscrolling. And to the reader who stayed for what I'm about to say — I, the writer, appreciate you from the bottom of my heart.</p>
+
+          <p>So, hi dear readers — before I give this a fanfiction name, who's reading my blog? I know it sounds so clingy, but I love calling you all <strong>dreamers</strong> — yes, dreamers, stuck in this fantasy writing of mine from your busy world.</p>
+
+          <blockquote>
+            <p>"Love is patient, love is kind."</p>
+            <p>"It does not envy, it does not boast, it is not proud."</p>
+            <p>"It does not dishonour others, it is not self-seeking, it is not easily angered, it keeps no record of wrongs."</p>
+            <p>"Love does not delight in evil but rejoices with the truth."</p>
+            <p>"It always protects, always trusts, always hopes, always perseveres."</p>
+          </blockquote>
+
+          <p>For me, I never imagined this verse describing human love, but God's love — and I recklessly believe it's true. It feels so different and shocking that God chose us before His own Son, just so we wouldn't have to spend our lives inside a fire pit. He wants us to live in freedom, loved, and happy for eternity.</p>
+
+          <p>So — do we humans deserve that kind of love? I myself say "no." Since I'm writing this, my "no" is because I sin many times right after pleading, "I would never," like a narcissistic boyfriend begging his girlfriend. I am a modern Lot's wife — except my Saviour is so merciful and gracious toward me that He didn't turn me into a pillar of salt.</p>
+
+          <p>So what I am saying is: our life is a constant race of saying "I can't today," and beginning again today. Most importantly — it is not a race. It is an act of great pride and authority, showing hell and satan that I deserve my Saviour's sacrifice, and choosing to keep worshipping Him amidst the storms, the temptations, the small potatoes and the big potatoes. So don't give up, ya. There is always love waiting for you, right at your doorstep.</p>
+
+          <p>Dear Dreamers — pray with me. Lord, I don't know who's all reading this, but I know for sure: if it reaches even one person who's holding on despite every broken hope, heal them completely. The things we expect to be healed by someone — only You can heal. Time can't heal anything. Looking toward the sky can't heal anything. But the Creator can heal us, for we are broken, and a broken vessel only for You to fix. Amen.</p>
+
+          <div class="signature">Love,<br>Evangeline.</div>
+
+          <div class="tags">
+            <span class="tag">faith</span>
+            <span class="tag">love</span>
+            <span class="tag">first letter</span>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <p class="coming-note">more letters are being written — come back soon, dreamer.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="brand">Evangeline</div>
+  <p>Written under the same sky as you.</p>
+  <div class="fineprint">est. 2026 · letters to the dreamers</div>
+</footer>
+
+<script>
+  // scatter stars in hero
+  const starsWrap = document.getElementById('stars');
+  const starCount = 90;
+  for(let i=0;i<starCount;i++){
+    const s = document.createElement('div');
+    s.className='star';
+    const size = Math.random()*2.4+1;
+    s.style.width = size+'px';
+    s.style.height = size+'px';
+    s.style.left = Math.random()*100+'%';
+    s.style.top = Math.random()*100+'%';
+    s.style.animationDelay = (Math.random()*4)+'s';
+    s.style.animationDuration = (3+Math.random()*3)+'s';
+    starsWrap.appendChild(s);
+  }
+
+  // envelope open/close
+  document.querySelectorAll('.envelope').forEach(env=>{
+    env.addEventListener('click', (e)=>{
+      env.classList.toggle('open');
+    });
+  });
+</script>
+
+</body>
+</html>
